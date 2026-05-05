@@ -42,8 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
     int num1 = int.parse(input);
     String reversedStr = input.split('').reversed.join();
     int num2 = int.parse(reversedStr);
-
-    // Calculate Absolute Difference
+    
     int difference = (num1 - num2).abs();
 
     setState(() {
