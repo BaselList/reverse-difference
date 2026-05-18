@@ -15,7 +15,12 @@ class _HomeScreenState extends State<HomeScreen> {
   TextEditingController fieldEditingController = TextEditingController();
   FocusNode fieldFocusNode = FocusNode();
 
-  String originalNum = "", reverseNum = "", diffNum = "";
+  String originalNum = "",
+      reverseNum = "",
+      diffNum = "",
+      fizzBuzz2 = "",
+      fibonancciOriginal = "",
+      fibonancciResult = "";
   bool showResult = false;
 
   @override
@@ -40,17 +45,68 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     int num1 = int.parse(input);
-    String reversedStr = input.split('').reversed.join();
+    String reversedStr = num1.toString().split('').reversed.join();
     int num2 = int.parse(reversedStr);
 
-    // Calculate Absolute Difference
     int difference = (num1 - num2).abs();
+    String resultFizzBuzz = "";
+
+    if (difference % 3 == 0 && difference % 5 == 0) {
+      if (difference > 3 || difference > 5) {
+        resultFizzBuzz = 'FizzBuzz';
+      }
+    } else if (difference % 3 == 0) {
+      if (difference < 3) {
+        resultFizzBuzz = 'Fizz';
+      }
+    } else if (difference % 5 == 0) {
+      if (difference < 5) {
+        resultFizzBuzz = 'Buzz';
+      }
+    }
+
+    List<dynamic> data = [0, 1];
+    List dataOriginal = [0, 1];
+    for (int b = 2; b < difference; b++) {
+      int nextData = dataOriginal[b - 1] + dataOriginal[b - 2];
+      dataOriginal.add(nextData);
+      if (nextData % 3 == 0 && nextData % 5 == 0) {
+        if (nextData < 3 || nextData < 5) {
+          data.add(nextData);
+        } else {
+          data.add('FizzBuzz($nextData)');
+        }
+      } else if (nextData % 3 == 0) {
+        if (nextData < 3) {
+          data.add(nextData);
+        } else {
+          data.add('Fizz($nextData)');
+        }
+      } else if (nextData % 5 == 0) {
+        if (nextData < 5) {
+          data.add(nextData);
+        } else {
+          data.add('Buzz($nextData)');
+        }
+      } else {
+        data.add(nextData);
+      }
+    }
 
     setState(() {
       showResult = true;
       originalNum = num1.toString();
       reverseNum = num2.toString();
       diffNum = difference.toString();
+      fizzBuzz2 = resultFizzBuzz.toString();
+      if (difference < 1) {
+        dataOriginal = [];
+      } else if (difference == 1) {
+        dataOriginal = [0];
+      } else {
+        fibonancciOriginal = dataOriginal.join(', ');
+        fibonancciResult = data.join(', ');
+      }
     });
   }
 
@@ -60,16 +116,9 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.white,
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Home',
-          style: TextStyle(
-            fontSize: 18.0,
-            fontFamily: 'Nunito',
-            letterSpacing: 0.18,
-            height: 1.3,
-            fontWeight: FontWeight.w800,
-            color: AppColors.primaryColor,
-          ),
+          style: AppTypography.title1(),
         ),
         centerTitle: true,
       ),
@@ -239,6 +288,115 @@ class _HomeScreenState extends State<HomeScreen> {
                               textAlign: TextAlign.center,
                               style: AppTypography.body1(color: AppColors.white)
                                   .copyWith(fontWeight: FontWeight.bold),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                              color: AppColors.greywhite,
+                              style: BorderStyle.solid),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Fizz Buzz",
+                            style: AppTypography.subtitle1(),
+                          ),
+                          Container(
+                            height: 24,
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            decoration: BoxDecoration(
+                                color: AppColors.blueDark,
+                                borderRadius: BorderRadius.circular(20)),
+                            child: Text(
+                              fizzBuzz2,
+                              textAlign: TextAlign.center,
+                              style: AppTypography.body1(color: AppColors.white)
+                                  .copyWith(fontWeight: FontWeight.bold),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                              color: AppColors.greywhite,
+                              style: BorderStyle.solid),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Fib Result",
+                            style: AppTypography.subtitle1(),
+                          ),
+                          Expanded(
+                            child: Container(
+                              width: double.infinity,
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              decoration: BoxDecoration(
+                                  color: AppColors.blueDark,
+                                  borderRadius: BorderRadius.circular(20)),
+                              child: Text(
+                                fibonancciResult,
+                                softWrap: true,
+                                textAlign: TextAlign.center,
+                                style:
+                                    AppTypography.body1(color: AppColors.white)
+                                        .copyWith(fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                              color: AppColors.greywhite,
+                              style: BorderStyle.solid),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Fib Original",
+                            style: AppTypography.subtitle1(),
+                          ),
+                          Expanded(
+                            child: Container(
+                              width: double.infinity,
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              decoration: BoxDecoration(
+                                  color: AppColors.blueDark,
+                                  borderRadius: BorderRadius.circular(20)),
+                              child: Text(
+                                fibonancciOriginal,
+                                softWrap: true,
+                                textAlign: TextAlign.center,
+                                style:
+                                    AppTypography.body1(color: AppColors.white)
+                                        .copyWith(fontWeight: FontWeight.bold),
+                              ),
                             ),
                           )
                         ],
